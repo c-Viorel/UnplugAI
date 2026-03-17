@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnplugAI MVP</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6fb; color: #1f2937; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h1, h2, h3, p { margin-top: 0; }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; }
+    textarea { min-height: 90px; }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; background: #635bff; color: #fff; cursor: pointer; }
+    button.secondary { background: #374151; }
+    .muted { color: #6b7280; font-size: 14px; }
+    .pill { display: inline-block; background: #eef2ff; color: #4338ca; border-radius: 999px; padding: 6px 10px; margin: 4px 6px 0 0; cursor: pointer; }
+    .pill.active { background: #635bff; color: #fff; }
+    .stats { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+    .stat { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+    .stat strong { display: block; font-size: 22px; margin-top: 6px; }
+    ul { margin: 8px 0 0; padding-left: 18px; }
+    .status { margin-top: 12px; padding: 10px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; display: none; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .grid-2, .grid-3, .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>UnplugAI MVP</h1>
+      <p class="muted">Rest smarter, not less. Minimal static HTML demo.</p>
+    </div>
+
+    <div class="card">
+      <h2>User Profile</h2>
+      <div class="grid grid-2">
+        <div><label>Name</label><input id="name" value="Valentina Lazar"></div>
+        <div><label>Email</label><input id="email" value="valentina@example.com"></div>
+        <div><label>Age</label><input id="age" type="number" value="27"></div>
+        <div><label>Gender</label><select id="gender"><option>Female</option><option>Male</option><option>Non-binary</option></select></div>
+        <div><label>Country</label><input id="country" value="Romania"></div>
+        <div><label>Time Zone</label><input id="timezone" value="Europe/Bucharest"></div>
+        <div><label>Primary Role</label><select id="role"><option>Professional</option><option>Student</option><option>Freelancer</option></select></div>
+        <div><label>Stress Level: <span id="stressValue">6</span></label><input id="stress" type="range" min="1" max="10" value="6"></div>
+      </div>
+
+      <h3>Daily Schedule</h3>
+      <div class="grid grid-3">
+        <div><label>Wake-up</label><input id="wake" type="time" value="07:00"></div>
+        <div><label>Bedtime</label><input id="bed" type="time" value="23:00"></div>
+        <div><label>Work / Study Hours</label><input id="workhours" value="09:00-17:00"></div>
+      </div>
+
+      <h3>Break Preferences</h3>
+      <div>
+        <label>Activities</label>
+        <div id="activities">
+          <span class="pill active">Meditation</span>
+          <span class="pill active">Walking</span>
+          <span class="pill">Hydration</span>
+          <span class="pill">Stretching</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>Durations</label>
+        <div id="durations">
+          <span class="pill active">5 min</span>
+          <span class="pill active">10 min</span>
+          <span class="pill">15 min</span>
+        </div>
+      </div>
+
+      <h3>Notifications</h3>
+      <div class="grid grid-3">
+        <div><label>Frequency</label><select id="frequency"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+        <div><label>Quiet Hours Start</label><input id="quietStart" type="time" value="22:00"></div>
+        <div><label>Quiet Hours End</label><input id="quietEnd" type="time" value="07:00"></div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="generateBtn">Generate Plan</button>
+        <button id="saveBtn" class="secondary">Save Profile</button>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="stat"><span class="muted">Screen Time</span><strong id="screenTime">6h 20m</strong></div>
+        <div class="stat"><span class="muted">Wellness Score</span><strong id="wellness">82</strong></div>
+        <div class="stat"><span class="muted">Next Focus</span><strong id="focus">45 min</strong></div>
+        <div class="stat"><span class="muted">Notifications</span><strong id="notifCount">3 / 5</strong></div>
+      </div>
+    </div>
+
+    <div class="card grid grid-2">
+      <div>
+        <h2>Personalized Break Plan</h2>
+        <ul id="breakPlan"></ul>
+      </div>
+      <div>
+        <h2>Notification Suggestions</h2>
+        <ul id="notifications"></ul>
+      </div>
+    </div>
+
+    <div class="card grid grid-2">
+      <div>
+        <h2>Weekly Wellness Report</h2>
+        <ul id="weeklyReport">
+          <li>Screen time trend: Down 8%</li>
+          <li>Focus sessions completed: 14</li>
+          <li>Stress level change: 7.1 to 5.9</li>
+          <li>Breaks taken: 22</li>
+          <li>Achievements: 3-day streak</li>
+        </ul>
+        <div class="row" style="margin-top:12px;">
+          <button id="sendReportBtn">Send Report Preview</button>
+        </div>
+      </div>
+      <div>
+        <h2>Feedback</h2>
+        <p class="muted">Was today’s plan helpful?</p>
+        <textarea id="feedback" placeholder="Write feedback..."></textarea>
+        <div class="row" style="margin-top:12px;">
+          <button id="feedbackBtn">Save Feedback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stress = document.getElementById('stress');
+    const stressValue = document.getElementById('stressValue');
+    const statusBox = document.getElementById('status');
+
+    document.querySelectorAll('.pill').forEach(p => {
+      p.addEventListener('click', () => p.classList.toggle('active'));
+    });
+
+    function activeTexts(containerId) {
+      return Array.from(document.querySelectorAll('#' + containerId + ' .pill.active')).map(x => x.textContent.trim());
+    }
+
+    function showStatus(text) {
+      statusBox.textContent = text;
+      statusBox.style.display = 'block';
+    }
+
+    function renderPlan() {
+      const level = Number(stress.value);
+      const frequency = document.getElementById('frequency').value;
+      const activities = activeTexts('activities');
+      const mainActivity = activities[0] || 'Walking';
+      const secondActivity = activities[1] || 'Hydration';
+
+      let wellness = 82;
+      let focus = '45 min';
+      let notif = ['Take a short walk.', 'Drink water.', 'Do a quick breathing reset.'];
+      let breaks = ['11:30 - 10 min ' + mainActivity, '14:15 - 5 min ' + secondActivity, '16:30 - 10 min stretch'];
+
+      if (level <= 3) {
+        wellness = 90;
+        focus = '60 min';
+        notif = ['Hydrate and continue.', 'Take a 5-minute eye break.', 'Keep your current pace.'];
+        breaks = ['12:20 - 5 min ' + mainActivity, '15:10 - 5 min ' + secondActivity, '17:20 - 5 min no-screen rest'];
+      } else if (level >= 8) {
+        wellness = 71;
+        focus = '30 min';
+        notif = ['Take a 10-minute reset.', 'Pause for a no-screen walk.', 'Reduce the next focus block.'];
+        breaks = ['10:45 - 10 min meditation', '13:00 - 10 min walk + hydration', '15:20 - 5 min breathing'];
+      }
+
+      const cap = frequency === 'Low' ? '3' : '5';
+
+      document.getElementById('wellness').textContent = wellness;
+      document.getElementById('focus').textContent = focus;
+      document.getElementById('notifCount').textContent = '3 / ' + cap;
+      document.getElementById('breakPlan').innerHTML = breaks.map(x => '<li>' + x + '</li>').join('');
+      document.getElementById('notifications').innerHTML = notif.map(x => '<li>' + x + '</li>').join('');
+    }
+
+    stress.addEventListener('input', () => {
+      stressValue.textContent = stress.value;
+      renderPlan();
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      renderPlan();
+      showStatus('Plan generated from stress level, break preferences, and notification settings.');
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      showStatus('Profile saved.');
+    });
+
+    document.getElementById('sendReportBtn').addEventListener('click', () => {
+      showStatus('Weekly report preview sent.');
+    });
+
+    document.getElementById('feedbackBtn').addEventListener('click', () => {
+      showStatus('Feedback saved.');
+    });
+
+    renderPlan();
+  </script>
+</body>
+</html>
